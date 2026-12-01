@@ -1,0 +1,83 @@
+overdisp_fun(modGNI.nb) # ratio 0.99, p-value = 0.6
+
+check_zeroinflation(modGNI.nb) # no zeros
+       chisq        ratio          rdf            p 
+1913.0153377    0.9953254 1922.0000000    0.5534502 
+Model has no observed zeros in the response variable.
+NULL
+
+
+summary(modGNI.nb)
+Generalized linear mixed model fit by maximum likelihood (Laplace
+  Approximation) [glmerMod]
+ Family: Negative Binomial(38.543)  ( log )
+Formula: irregular_tags ~ z_GNI + (1 | macro_region) + (1 | corpus) +  
+    offset(log_tokens_ptw)
+   Data: df
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+  19749.2   19777.1   -9869.6   19739.2      1922 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-4.3093 -0.6767 -0.0218  0.6201  3.7677 
+
+Random effects:
+ Groups       Name        Variance Std.Dev.
+ macro_region (Intercept) 0.019614 0.140   
+ corpus       (Intercept) 0.002025 0.045   
+Number of obs: 1927, groups:  macro_region, 6; corpus, 3
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  4.40129    0.06352  69.290  < 2e-16 ***
+z_GNI       -0.02936    0.00557  -5.271 1.36e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+      (Intr)
+z_GNI -0.009
+> drop1(modGNI.nb, test="Chisq")
+Single term deletions
+
+Model:
+irregular_tags ~ z_GNI + (1 | macro_region) + (1 | corpus) + 
+    offset(log_tokens_ptw)
+       npar   AIC    LRT   Pr(Chi)    
+<none>      19749                     
+z_GNI     1 19775 27.587 1.502e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+summary(modGNI.nb_region0)
+Generalized linear mixed model fit by maximum likelihood (Laplace
+  Approximation) [glmerMod]
+ Family: Negative Binomial(28.5015)  ( log )
+Formula: irregular_tags ~ z_GNI + (1 | corpus) + offset(log_tokens_ptw)
+   Data: df
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+  20212.5   20234.8  -10102.3   20204.5      1923 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.7804 -0.6902  0.0363  0.7006  3.1770 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ corpus (Intercept) 0.002235 0.04728 
+Number of obs: 1927, groups:  corpus, 3
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept) 4.444665   0.028764 154.520  < 2e-16 ***
+z_GNI       0.034915   0.004923   7.093 1.31e-12 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+      (Intr)
+z_GNI -0.075
+

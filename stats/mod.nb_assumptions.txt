@@ -1,0 +1,30 @@
+check assumptions
+
+overdisp_fun(mod.nb) # ratio 0.99, p-value = 0.6
+
+     chisq        ratio          rdf            p 
+1907.8336885    0.9941812 1919.0000000    0.5674268 
+Model has no observed zeros in the response variable.
+
+check_zeroinflation(mod.nb) # no zeros
+
+NULL
+
+check_collinearity(mod.nb) # low collinearity
+
+# Check for Multicollinearity
+
+Low Correlation
+
+        Term  VIF   VIF 95% CI adj. VIF Tolerance Tolerance 95% CI
+ z_migration 2.16 [2.02, 2.32]     1.47      0.46     [0.43, 0.50]
+  z_literacy 1.48 [1.40, 1.58]     1.22      0.68     [0.63, 0.71]
+       z_GNI 3.34 [3.10, 3.60]     1.83      0.30     [0.28, 0.32]
+ z_education 2.32 [2.17, 2.49]     1.52      0.43     [0.40, 0.46]
+ 
+ 
+ kappa.mer(mod.nb)
+
+[1] 4.010449
+> 
+

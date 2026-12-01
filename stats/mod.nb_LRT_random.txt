@@ -1,0 +1,12 @@
+nova(mod.nb, mod.nb_corpus0) # highly significant
+
+Data: df
+Models:
+mod.nb_corpus0: irregular_tags ~ z_migration + z_literacy + z_GNI + z_education + (1 | macro_region) + offset(log_tokens_ptw)
+mod.nb: irregular_tags ~ z_migration + z_literacy + z_GNI + z_education + (1 | macro_region) + (1 | corpus) + offset(log_tokens_ptw)
+               npar   AIC   BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+mod.nb_corpus0    7 19682 19721 -9834.2     19668                         
+mod.nb            8 19612 19657 -9798.2     19596 72.142  1  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+

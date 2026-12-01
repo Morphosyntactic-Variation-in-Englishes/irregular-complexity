@@ -1,0 +1,15 @@
+drop1(mod.nb, test="Chisq")
+Single term deletions
+
+Model:
+irregular_tags ~ z_migration + z_literacy + z_GNI + z_education + 
+    (1 | macro_region) + (1 | corpus) + offset(log_tokens_ptw)
+            npar   AIC     LRT   Pr(Chi)    
+<none>           19612                      
+z_migration    1 19693  82.962 < 2.2e-16 ***
+z_literacy     1 19612   1.198    0.2738    
+z_GNI          1 19716 106.217 < 2.2e-16 ***
+z_education    1 19641  31.130 2.413e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
