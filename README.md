@@ -19,7 +19,7 @@ The demographic data used in the analysis is openly available from [Zenodo](http
 
 :file_folder: data
  
-  * counts of irregular markers as .csv file
+  * counts of irregular morphemes as .csv file
  
 :file_folder: pics
 
